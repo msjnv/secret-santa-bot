@@ -1,6 +1,6 @@
+
 import os
 from pathlib import Path
-
 from dotenv import load_dotenv
 
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -18,4 +18,7 @@ ADMIN_IDS = {
     if admin_id.strip().isdigit()
 }
 
-DATABASE_URL = f"sqlite+aiosqlite:///{BASE_DIR / 'secret_santa.db'}"
+DATABASE_URL = os.getenv(
+    "DATABASE_URL",
+    f"sqlite+aiosqlite:///{BASE_DIR / 'secret_santa.db'}"
+)
