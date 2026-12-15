@@ -10,7 +10,7 @@ load_dotenv(BASE_DIR / ".env")
 BOT_TOKEN = os.getenv("BOT_TOKEN")
 
 if not BOT_TOKEN:
-    raise ValueError(".env faylida BOT_TOKEN topilmadi!")
+    raise ValueError("BOT_TOKEN topilmadi!")
 
 ADMIN_IDS = {
     int(admin_id.strip())
@@ -18,11 +18,9 @@ ADMIN_IDS = {
     if admin_id.strip().isdigit()
 }
 
-DATABASE_URL = os.getenv(
-   if os.getenv("DATABASE_URL"):
+if os.getenv("DATABASE_URL"):
     DATABASE_URL = os.getenv("DATABASE_URL")
 elif Path("/data").is_dir():
     DATABASE_URL = "sqlite+aiosqlite:////data/secret_santa.db"
 else:
     DATABASE_URL = f"sqlite+aiosqlite:///{BASE_DIR / 'secret_santa.db'}"
-)
