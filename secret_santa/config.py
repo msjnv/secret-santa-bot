@@ -19,6 +19,10 @@ ADMIN_IDS = {
 }
 
 DATABASE_URL = os.getenv(
-    "DATABASE_URL",
-    f"sqlite+aiosqlite:///{BASE_DIR / 'secret_santa.db'}"
+   if os.getenv("DATABASE_URL"):
+    DATABASE_URL = os.getenv("DATABASE_URL")
+elif Path("/data").is_dir():
+    DATABASE_URL = "sqlite+aiosqlite:////data/secret_santa.db"
+else:
+    DATABASE_URL = f"sqlite+aiosqlite:///{BASE_DIR / 'secret_santa.db'}"
 )
